@@ -31,6 +31,7 @@ public class ContentCollectionRepository {
 
 
     public void save(Content content){
+        contentList.removeIf(c -> c.id().equals(content.id()));  // removing current content to update if the id is same
         contentList.add(content);
     }
 
@@ -46,6 +47,11 @@ public class ContentCollectionRepository {
                 "");
 
         contentList.add(content);
+    }
+
+    public boolean existsById(Integer id){
+        return contentList.stream().filter(c -> c.id().equals(id)).count() == 1;
+        // if count = 1, it returns true else false
     }
 
 }

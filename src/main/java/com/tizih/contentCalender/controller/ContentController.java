@@ -41,9 +41,18 @@ public class ContentController {
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Content NOt Found"));
     }
 
+    // Creating a resource
     @ResponseStatus(HttpStatus.CREATED)  // to have a better indication when a resource is created. 201
     @PostMapping("")   // Incase no path is included, it use the 1st path above
     public void create(@RequestBody Content content){
+        repository.save(content);
+    }
+
+    @PutMapping("/{id}")
+    public void update(@RequestBody Content content, Integer id){
+        if(repository.existsById(id)){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Content NOt Found");
+        }
         repository.save(content);
     }
 
