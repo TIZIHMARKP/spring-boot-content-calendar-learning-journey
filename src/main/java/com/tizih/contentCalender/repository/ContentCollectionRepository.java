@@ -54,4 +54,8 @@ public class ContentCollectionRepository {
         // if count = 1, it returns true else false
     }
 
+    public void delete(Integer id){
+        contentList.removeIf(c -> c.id().equals(id));
+    }
+
 }
