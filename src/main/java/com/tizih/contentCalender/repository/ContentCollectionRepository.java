@@ -14,33 +14,38 @@ import java.util.Optional;
 @Repository
 public class ContentCollectionRepository {
 
-    private final List<Content> content = new ArrayList<>();
+    private final List<Content> contentList = new ArrayList<>();
 
     public ContentCollectionRepository(){
 
     }
 
     public List<Content> findAll(){
-        return content;
+        return contentList;
     }
 
     public Optional<Content> findById(Integer id){
-        return content.stream().filter(c -> c.id().equals(id)).findFirst();
+        return contentList.stream().filter(c -> c.id().equals(id)).findFirst();
 
+    }
+
+
+    public void save(Content content){
+        contentList.add(content);
     }
 
     @PostConstruct
     private void init(){
-        Content c = new Content(1,
-                 "My First Blog Post",
-                 "My first blog post",
+        Content content = new Content(1,
+                "My First Blog Post",
+                "My first blog post",
                 Status.IDEA,
                 Type.ARTICLE,
                 LocalDateTime.now(),
-                 null,
+                null,
                 "");
 
-        content.add(c);
+        contentList.add(content);
     }
 
 }

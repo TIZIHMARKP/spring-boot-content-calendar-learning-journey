@@ -3,10 +3,7 @@ package com.tizih.contentCalender.controller;
 import com.tizih.contentCalender.model.Content;
 import com.tizih.contentCalender.repository.ContentCollectionRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -42,6 +39,11 @@ public class ContentController {
     public Content findById(@PathVariable Integer id){
         return repository.findById(id).orElseThrow(  // orElseThrow is used to handling errors
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Content NOt Found"));
+    }
+
+    @PostMapping("")   // Incase no path is included, it use the 1st path above
+    public void create(@RequestBody Content content){
+        repository.save(content);
     }
 
 }
