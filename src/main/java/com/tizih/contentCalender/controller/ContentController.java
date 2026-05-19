@@ -2,6 +2,7 @@ package com.tizih.contentCalender.controller;
 
 import com.tizih.contentCalender.model.Content;
 import com.tizih.contentCalender.repository.ContentCollectionRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -11,6 +12,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/content")
+@CrossOrigin
 public class ContentController {
 
 //    private ContentCollectionRepository repository;
@@ -44,10 +46,11 @@ public class ContentController {
     // Creating a resource
     @ResponseStatus(HttpStatus.CREATED)  // to have a better indication when a resource is created. 201
     @PostMapping("")   // Incase no path is included, it use the 1st path above
-    public void create(@RequestBody Content content){
+    public void create(@Valid @RequestBody Content content){
         repository.save(content);
     }
 
+    // Updating a resource
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PutMapping("/{id}")
     public void update(@RequestBody Content content, Integer id){
@@ -57,11 +60,14 @@ public class ContentController {
         repository.save(content);
     }
 
+    // Deleting a resource
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Integer id){
         repository.delete(id);
     }
+
+    // continue at 01:34
 
 
 }
