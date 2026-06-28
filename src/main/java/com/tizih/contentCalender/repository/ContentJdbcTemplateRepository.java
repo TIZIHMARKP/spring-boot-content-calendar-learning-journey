@@ -35,8 +35,9 @@ public class ContentJdbcTemplateRepository {
         return contents;
     }
 
-    public void createContent(String title, String desc, String status, String contentType){
-
+    public void createContent(String title, String desc, String status, String contentType, String URL){
+        String sql = "INSERT INTO Content (tile, desc, status, content_type, date_created, URL) VALUES (?, ?, ?, ?, NOW(), ?";
+        jdbcTemplate.update(sql, title, desc, status, contentType, URL);
     }
 
 
