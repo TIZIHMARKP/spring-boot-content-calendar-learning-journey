@@ -40,5 +40,15 @@ public class ContentJdbcTemplateRepository {
         jdbcTemplate.update(sql, title, desc, status, contentType, URL);
     }
 
+    public void updateContent(int id, String title, String desc, String status, String contentType, String URL){
+        String sql = "UPDATE Content SET title=?, desc=?, status=?, content_type=?, date_updated=NOW(), url=? WHERE id=?";
+        jdbcTemplate.update(sql, title, desc, status, contentType, URL, id);
+    }
+
+
+
+
+
+
 
 }
