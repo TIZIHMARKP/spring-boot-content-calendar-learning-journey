@@ -10,3 +10,6 @@ CREATE TABLE IF NOT EXISTS Content (
     primary key (id)
 );
 
+INSERT INTO Content(title, desc, status, content_type, date_created)
+VALUES ('My Spring Data Blog Post', 'A post about spring data learning journey', 'IDEA', 'ARTICLE', CURRENT_TIMESTAMP)
+
