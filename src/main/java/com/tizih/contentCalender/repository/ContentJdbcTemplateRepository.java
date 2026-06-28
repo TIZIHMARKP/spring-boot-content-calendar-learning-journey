@@ -45,9 +45,16 @@ public class ContentJdbcTemplateRepository {
         jdbcTemplate.update(sql, title, desc, status, contentType, URL, id);
     }
 
+    public void deleteContent(int id){
+        String sql = "DELETE FROM Content WHERE id=?";
+        jdbcTemplate.update(sql, id);
+    }
 
-
-
+    public Content getContent(int id){
+        String sql = "SELECT * FROM Content WHERE id=?";
+        Content content = jdbcTemplate.queryForObject(sql, new Object[]{id}, ContentJdbcTemplateRepository::mapRow);
+        return content;
+    }
 
 
 
