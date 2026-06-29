@@ -1,5 +1,6 @@
 package com.tizih.contentCalender;
 
+import com.tizih.contentCalender.config.ContentCalenderProperties;
 import com.tizih.contentCalender.model.Content;
 import com.tizih.contentCalender.model.Status;
 import com.tizih.contentCalender.model.Type;
@@ -7,10 +8,12 @@ import com.tizih.contentCalender.repository.ContentRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
 import java.time.LocalDateTime;
 
+@EnableConfigurationProperties(ContentCalenderProperties.class)
 @SpringBootApplication
 public class ContentCalenderApplication {
 

@@ -1,6 +1,8 @@
 package com.tizih.contentCalender.controller;
 
+import com.tizih.contentCalender.config.ContentCalenderProperties;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,15 +11,15 @@ import java.util.Map;
 @RestController
 public class HomeController {
 
-    @Value("${cc.welcomeMessage: Default Welcome Message}")
-    private String welcomeMessage;
+    private final ContentCalenderProperties properties;
 
-    @Value("${cc.about}")
-    private String about;
+    public HomeController(ContentCalenderProperties properties){
+        this.properties = properties;
+    }
 
     @GetMapping("/")
-    public Map<String, String> home(){
-        return Map.of("WelcomeMessage", welcomeMessage, "about", about);
+    public ContentCalenderProperties home(){
+        return properties;
     }
 
 
