@@ -1,6 +1,8 @@
 package com.tizih.contentCalender.repository;
 
 import com.tizih.contentCalender.model.Content;
+import com.tizih.contentCalender.model.Status;
+import com.tizih.contentCalender.model.Type;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -21,11 +23,11 @@ public class ContentJdbcTemplateRepository {
         return new Content(rs.getInt("id"),
                 rs.getString("title"),
                 rs.getString("desc"),
-                rs.getString("status"),
-                rs.getString("content_type"),
-                rs.getString("date_created"),
-                rs.getString("date_updated"),
-                rs.getString("url"),
+                Status.valueOf(rs.getString("status")),
+                Type.valueOf(rs.getString("content_type")),
+                rs.getTimestamp("date_created").toLocalDateTime(),
+                rs.getTimestamp("date_updated") != null ? rs.getTimestamp("date_updated").toLocalDateTime() : null,
+                rs.getString("url")
         );
     }
 
@@ -36,7 +38,7 @@ public class ContentJdbcTemplateRepository {
     }
 
     public void createContent(String title, String desc, String status, String contentType, String URL){
-        String sql = "INSERT INTO Content (tile, desc, status, content_type, date_created, URL) VALUES (?, ?, ?, ?, NOW(), ?";
+        String sql = "INSERT INTO Content (title, desc, status, content_type, date_created, URL) VALUES (?, ?, ?, ?, NOW(), ?)";
         jdbcTemplate.update(sql, title, desc, status, contentType, URL);
     }
 
@@ -55,7 +57,6 @@ public class ContentJdbcTemplateRepository {
         Content content = jdbcTemplate.queryForObject(sql, new Object[]{id}, ContentJdbcTemplateRepository::mapRow);
         return content;
     }
-
 
 
 }
