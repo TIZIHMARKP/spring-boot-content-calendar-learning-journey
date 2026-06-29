@@ -68,7 +68,10 @@ public class ContentController {
         repository.deleteById(id);
     }
 
-
+    @GetMapping("/filter/{keyword}")
+    public List<Content> findByTitle(@PathVariable String keyword){
+        return null;
+    }
 
 
 }
