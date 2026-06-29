@@ -75,6 +75,9 @@ Build the container image using the Spring Boot Maven plugin. The resulting imag
 ### H2 Database Console
 ![H2 Database Console](./screenshots/h2Console.png)
 
+### H2 Database Console Tables Rows
+![H2 Database Console Tables Rows](./screenshots/tablesRows.png)
+
 ## Acknowledgments
 
 This project was completed as a self learning initiative during my internship season. The comprehensive YouTube course of Dan Vegan provided structured learning from fundamentals to advanced topics. The hands on approach of building a complete application helped solidify theoretical concepts through practical implementation.
