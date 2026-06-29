@@ -1,6 +1,7 @@
 package com.tizih.contentCalender.controller;
 
 import com.tizih.contentCalender.model.Content;
+import com.tizih.contentCalender.model.Status;
 import com.tizih.contentCalender.repository.ContentCollectionRepository;
 import com.tizih.contentCalender.repository.ContentRepository;
 import jakarta.validation.Valid;
@@ -72,6 +73,12 @@ public class ContentController {
     public List<Content> findByTitle(@PathVariable String keyword){
         return repository.findAllByTitleContains(keyword);
     }
+
+    @GetMapping("/filter/status/{status}")
+    public List<Content> findByStatus(@PathVariable Status status){
+        return repository.listByStatus(status);
+    }
+
 
 
 }
