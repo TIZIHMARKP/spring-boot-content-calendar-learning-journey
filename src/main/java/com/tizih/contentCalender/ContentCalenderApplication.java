@@ -21,20 +21,24 @@ public class ContentCalenderApplication {
 		SpringApplication.run(ContentCalenderApplication.class, args);
 	}
 
-    @Bean
-    CommandLineRunner commandLineRunner(ContentRepository repository){
-        return args -> {
-            // Insert some data into the database
-            Content content = new Content(null,
-                    "Spring Course",
-                    "All about learning Spring in Java",
-                    Status.IDEA,
-                    Type.VIDEO,
-                    LocalDateTime.now(),
-                    null,
-                    "");
+//    @Bean
+//    CommandLineRunner commandLineRunner(ContentRepository repository){
+//        return args -> {
+//            // Insert some data into the database
+//            Content content = new Content(null,
+//                    "Spring Course",
+//                    "All about learning Spring in Java",
+//                    Status.IDEA,
+//                    Type.VIDEO,
+//                    LocalDateTime.now(),
+//                    null,
+//                    "");
+//
+//            repository.save(content);
+//        };
+//    }
 
-            repository.save(content);
-        };
-    }
+
 }
+
+
