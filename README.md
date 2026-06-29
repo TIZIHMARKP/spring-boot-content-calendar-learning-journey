@@ -1,8 +1,8 @@
-# Begginers Spring Boot Content Calendar Application
+# Tizih Begginers Spring Boot Content Calendar Application
 
-<img src="https://spring.io/images/spring-logo-9146a4d3298760c2e7e49595184e1975.svg" alt="Spring Logo" width="300">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Spring_Framework_Logo_2018.svg" alt="Spring Logo" width="300">
 
-This repository contains my Content Calendar application built with Spring Boot. I developed this project as part of my self learning journey during my internship season, following a comprehensive Spring Boot course on YouTube that spanned over one month. The course provided a structured approach to learning modern Java development with the Spring ecosystem, starting from fundamental concepts and progressing to production ready applications.
+This repository contains my Content Calendar application built with Spring Boot during my Spring Boot begginers course. I developed this project as part of my self learning journey during my internship season, following a comprehensive Spring Boot course on YouTube that spanned over one month. The course provided a structured approach to learning modern Java development with the Spring ecosystem, starting from fundamental concepts and progressing to production ready applications.
 
 ## Project Overview
 
@@ -66,14 +66,14 @@ Build the container image using the Spring Boot Maven plugin. The resulting imag
 
 ## Screenshots
 
-### Application Structure
-[Add screenshot of project structure]
+### Hello World
+![Hello World](./screenshots/helloWorld.png)
 
-### API Endpoints
-[Add screenshot of API requests and responses]
+### First Spring Boot Get Request 
+![First Spring Boot Get Request](./screenshots/firstGetRequest.png)
 
-### Database Console
-[Add screenshot of H2 console]
+### H2 Database Console
+![H2 Database Console](./screenshots/h2Console.png)
 
 ## Acknowledgments
 
